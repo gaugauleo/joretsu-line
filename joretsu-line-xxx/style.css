@@ -1,0 +1,239 @@
+/* paddingとborderを含めて幅を計算する */
+* {
+    box-sizing: border-box;
+}
+
+/* ページ全体に背景の表示 */
+body {
+    margin: 0;
+    padding: 0 12px 24px;
+    font-family: sans-serif;
+    background: #c5e8fa url("img/back-1.png") center / cover no-repeat fixed;
+}
+
+/* タイトルを中央に置く、幅が狭いときは縮小する */
+h1 {
+    margin: 15px auto;
+    text-align: center;
+}
+
+h1 img {
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+    transform: translateY(80px);
+}
+
+/* 全体の最大幅を1000pxにして、左右に並べる */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* 左側の入力エリア */
+.input-area {
+    width: 300px;
+    flex-shrink: 0;
+    padding: 15px 20px;
+    background-color: rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+}
+
+/* 名前とメッセージの入力欄 */
+#uname,
+#text {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 8px;
+    border: 1px solid #b3c4ce;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#text {
+    resize: vertical;
+}
+
+/* 役職選択欄の枠線を消す */
+fieldset {
+    margin: 0 0 14px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+/* PCでは役職を縦一列に並べる */
+.roles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ラジオボタン、アイコン、役職名を横に並べる */
+.roles label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.roles img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+/* 送信ボタン */
+#send {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #397daf;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#send:hover {
+    background-color: #28618b;
+}
+
+
+/* 未入力がある場合のエラーメッセージ */
+#status {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #805020;
+    overflow-wrap: anywhere;
+}
+
+/* 右側のチャット欄。570pxの高さの中でスクロールする */
+#output {
+    flex: 1;
+    min-width: 0;
+    height: 570px;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+/* アイコンとメッセージを左寄せで並べる */
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.message-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* 名前と吹き出しをまとめる部分 */
+.message-content {
+    min-width: 0;
+    max-width: calc(100% - 58px);
+}
+
+/* 名前と役職は全員14px */
+.message-name {
+    font-size: 14px;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* 吹き出しは文章の長さに合わせて広がる */
+.bubble {
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: white;
+}
+
+/* 改行を保持して長い文章は折り返す */
+.message-text {
+    margin: 0;
+    line-height: 1.25;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 社長：金色 */
+.role-1 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #926609;
+    background-image: linear-gradient(#805009, #e4b440, #fff1a0, #bd891e, #805009);
+}
+
+/* 部長：シルバー */
+.role-2 {
+    font-size: 35px;
+    font-weight: bold;
+    color: #242931;
+    background-image: linear-gradient(#555c65, #aab4c0, #f5f7fa, #89939f, #555c65);
+}
+
+/* 課長：ブロンズ */
+.role-3 {
+    font-size: 25px;
+    font-weight: bold;
+    color: #413122;
+    background-image: linear-gradient(#75421e, #c48750, #f8cda0, #b47640, #75421e);
+}
+
+/* グラデーションを文字の形に切り抜いて光沢を作る */
+.role-1,
+.role-2,
+.role-3 {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 平社員：ブルー */
+.role-4 {
+    font-size: 17px;
+    color: #2459a6;
+}
+
+/* バイト：グリーン */
+.role-5 {
+    font-size: 12px;
+    color: #6b9d31;
+}
+
+/* ブラウザ幅800px以下ではチャットを上、入力欄を下にする */
+@media (max-width: 800px) {
+    .container {
+        flex-direction: column-reverse;
+    }
+
+    .input-area,
+    #output {
+        width: 100%;
+    }
+
+    #output {
+        flex: none;
+            height: auto;
+            max-height: 300px;
+    }
+
+    /* 役職を横並びにして、収まらなければ折り返す */
+    .roles {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
+}
