@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <!-- スマホでも画面幅に合わせて表示する -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>序列LINE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- タイトル画像 -->
+    <header>
+        <h1><img src="img/title.png" alt="序列LINE"></h1>
+    </header>
+
+    <!-- 左の入力欄と右のチャット欄をまとめる -->
+    <main class="container">
+        <section class="input-area">
+            <label for="uname">名前</label>
+            <input type="text" id="uname" placeholder="名前を入力">
+
+            <!-- 役職は一つしか選べないようにnameをroleにする -->
+            <fieldset>
+                <legend>役職</legend>
+                <div class="roles">
+                    <label><input type="radio" name="role" value="1"><img src="img/icon-1.png" alt="">社長</label>
+                    <label><input type="radio" name="role" value="2"><img src="img/icon-2.png" alt="">部長</label>
+                    <label><input type="radio" name="role" value="3"><img src="img/icon-3.png" alt="">課長</label>
+                    <label><input type="radio" name="role" value="4"><img src="img/icon-4.png" alt="">平社員</label>
+                    <label><input type="radio" name="role" value="5"><img src="img/icon-5.png" alt="">バイト</label>
+                </div>
+            </fieldset>
+
+            <label for="text">メッセージ</label>
+            <textarea id="text" rows="3" placeholder="文章を入力"></textarea>
+            <button type="button" id="send">送信</button>
+            <p id="status" role="status"></p>
+        </section>
+
+        <!-- Firebaseから受信したメッセージをここに追加する -->
+        <section id="output" aria-label="チャット履歴" aria-live="polite"></section>
+    </main>
+
+    <!-- jQueryを読み込む -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Firebaseを使うため、JavaScriptをmoduleとして読み込む -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
